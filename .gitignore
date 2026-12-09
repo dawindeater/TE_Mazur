@@ -1,0 +1,15 @@
+# data (not redistributable, see docs/data.md)
+data/raw/*
+!data/raw/.gitkeep
+results/model_data.csv
+*.parquet
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+# secrets / local
+.env
+*.key
+.DS_Store
