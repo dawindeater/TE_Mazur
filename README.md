@@ -9,6 +9,19 @@ This is a student replication, not the authors' code or data.
 
 How closely does a tokenized stock (an xStock traded on-chain) track the price of its underlying share, and which factors explain variation in the tracking error?
 
+## Key findings
+
+![AAPL token vs stock](figures/01_price_AAPL.png)
+
+1. **Tokens track closely, with a small premium.** 65% of pair-days deviate by less than ±0.5% (median ≈ 0.1%), and tokens trade above the stock on 63% of days. Large gaps are concentrated in a few tickers (CMCSA alone accounts for 55 of the 78 days above +5%).
+2. **The apparent worsening over time is mostly a sample effect.** The all-ticker median deviation rises from 0.1% to 0.6%, but for the 11 tokens listed from the start it only reaches about 0.2–0.25%. Later-listed, less liquid tokens pull the median up.
+3. **Tracking error rises in risk-off markets.** Median TE correlates 0.60 with VIX and −0.66 with crypto Fear & Greed. Fear & Greed stays significant in every regression specification.
+4. **Co-movement matters more than volatility.** ln(TE) correlates −0.62 with the token–stock correlation and 0.39 with token volatility (partly mechanical, see the note under Main results).
+
+![TE vs market conditions](figures/04_te_vs_market.png)
+
+All charts and their interpretation: [`docs/visualization.md`](docs/visualization.md).
+
 ## Data
 
 | Block | Source | Notes |
@@ -72,10 +85,12 @@ src/tracking_error/
   diagnostics.py   Hausman, Wooldridge, modified Wald, Pesaran CD, VIF
   report.py        runs all specs, writes the results workbook
 scripts/           run_pipeline.py, build_panels.py, build_crypto_index.py
-notebooks/         the two original notebooks (outputs stripped) for provenance
+notebooks/         the two original notebooks (outputs stripped) for provenance,
+                   plus visualize_TE_Mazur.ipynb (charts, run on Colab)
 results/           result tables (xlsx)
+figures/           charts used in this README and docs/visualization.md
 data/sample/       tiny sample (3 tickers x 40 rows) for a smoke test
-docs/              data notes
+docs/              data notes, chart interpretation (visualization.md)
 tests/             unit tests
 ```
 
@@ -93,6 +108,8 @@ python scripts/build_panels.py --raw data/raw/collector_output/panel_pairs_daily
 # 2) Regressions: needs data/raw/panel_final_B_paper_window.csv and data/raw/Market_variable.xlsx
 python scripts/run_pipeline.py
 pytest -q
+
+# 3) Charts: open notebooks/visualize_TE_Mazur.ipynb in Colab, upload the input files it lists, Run all
 ```
 
 Re-collecting will not give identical numbers: CMC and Yahoo history can change, and the collector needed manual split fixes (`docs/data.md`). Market controls (`Market_variable.xlsx`) are assembled from FRED, policyuncertainty.com and CMC; the assembly step was done by hand in Excel and has no script yet.
